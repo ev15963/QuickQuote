@@ -1,0 +1,185 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  height: 100%;
+  padding: var(--space-5) var(--space-4);
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--weight-bold);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brandName {
+  color: var(--color-text-strong);
+  font-size: var(--font-size-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  line-height: var(--line-tight);
+}
+
+.brandTagline {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-tight);
+}
+
+.nav {
+  flex: 1;
+  margin-top: var(--space-7);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 9px var(--space-3);
+  background: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.navLink:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.navLinkDisabled,
+.navLinkDisabled:hover {
+  background: none;
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.navLink:hover {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-strong);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-semibold);
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profileName {
+  color: var(--color-text-strong);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-tight);
+}
+
+.profileRole {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-tight);
+}
+
+/*
+ * No dedicated mobile design yet — below the sidebar breakpoint the nav simply
+ * docks to the top of the page so nothing overlaps the content.
+ */
+@media (max-width: 720px) {
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+    width: 100%;
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+  }
+
+  .brandTagline,
+  .profile {
+    display: none;
+  }
+
+  .nav {
+    margin-top: 0;
+  }
+
+  .navList {
+    flex-direction: row;
+  }
+
+  .navLink {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,65 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 104px;
+  padding: var(--space-4) var(--space-5);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cardIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-primary-faint);
+}
+
+.value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: var(--line-tight);
+}
+
+.default {
+  color: var(--color-text-strong);
+}
+
+.positive {
+  color: var(--color-positive);
+}
+
+.total {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+/* The Total card carries the highest visual priority in the row. */
+.cardTotal {
+  border-top: 3px solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
